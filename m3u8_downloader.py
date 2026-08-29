@@ -75,7 +75,7 @@ class M3U8Downloader:
         self._pool.map(self._download_extra, [*self._m3u8_content.keys, *self._m3u8_content.segment_map])
 
         input_file = self._dump_m3u8(uri)
-        if self._failed:
+        if self._failed and not self._config.get('ignore_failure'):
             logging.error(
                 '[Run Finish] Some files fail to download. Please check the configure and run again.'
             )
