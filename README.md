@@ -44,3 +44,7 @@ In `config.json`
     > specify the proxy for all request
 * `fromCurl`: None
     > specify a file containing curl command (usually from DevTools), update `uri` and `headers` from curl
+* `ignore_failure`: false
+    > ignore download error, usually local file concat
+* `snapshot`: None
+    > specify a slice step, so you can just overview the video without fully download

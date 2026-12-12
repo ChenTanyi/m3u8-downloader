@@ -70,6 +70,10 @@ class M3U8Downloader:
                                                  self._headers)
         assert (self._m3u8_content.is_variant is False)
 
+        snapshot = self._config.get('snapshot')
+        if snapshot:
+            self._m3u8_content.segments = m3u8.SegmentList(self._m3u8_content.segments[::snapshot])
+
         self._failed = []
         self._pool.map(self._download_ts, self._m3u8_content.segments)
         self._pool.map(self._download_extra, [*self._m3u8_content.keys, *self._m3u8_content.segment_map])
