@@ -118,6 +118,9 @@ class M3U8Downloader:
                 self._m3u8_content.segments[index].init_section.uri = self._get_filename(
                     segment.init_section.uri, self._output_dir).replace('\\', '/')
 
+        if self._config.get('ignore_failure'):
+            self._m3u8_content.segments = m3u8.SegmentList([seg for seg in self._m3u8_content.segments if os.path.exists(seg.uri)])
+
         for key in self._m3u8_content.keys:
             if key and key.absolute_uri:
                 key.uri = self._get_filename(key.absolute_uri, self._output_dir
